@@ -1,0 +1,24 @@
+# 依存の更新。月 1 回、エコシステムごとに 1 本の PR にまとめ、公開から 7 日たった版だけを出す。
+# takachanman-ci の scripts/add_ci.py が書いた
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
