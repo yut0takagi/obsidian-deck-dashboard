@@ -1,0 +1,21 @@
+# 共通の CI（yut0takagi/takachanman-ci）を呼ぶ。takachanman-ci の scripts/add_ci.py が書いた
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同じ PR に push し直したら、前の検査を止める。既定のブランチへの push は commit ごとに別のグループにして、
+# 続けて push しても間の commit の検査が取り消されないようにする
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  node:
+    uses: yut0takagi/takachanman-ci/.github/workflows/node.yml@v1
