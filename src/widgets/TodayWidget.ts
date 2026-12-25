@@ -1,4 +1,5 @@
 import { Setting, TFile, moment } from "obsidian";
+import type momentFn from "moment";
 import type { WidgetDefinition } from "./types";
 import { readCoreDailyNotes, resolveDailyNote, type DailyFormat } from "../core/dailyNote";
 import { t } from "../core/i18n";
@@ -55,7 +56,9 @@ export const todayWidget: WidgetDefinition<Settings> = {
       settingsFolder: ctx.settings.dailyNotesFolder,
       core: readCoreDailyNotes(ctx.app),
       now,
-      formatMoment: (fmt) => moment(now).format(fmt),
+      // obsidian の型は moment を名前空間型で出していて、TypeScript 7 では呼び出せない型になる。
+      // 実体は関数なので、moment パッケージの型で呼ぶ（型だけの変更で、動きは変わらない）
+      formatMoment: (fmt) => (moment as unknown as typeof momentFn)(now).format(fmt),
     });
     if (target.kind === "unset") {
       renderFolderNotice(linkRow, ctx, t().dailyFolderName);
