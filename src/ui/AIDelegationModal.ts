@@ -313,7 +313,7 @@ export class AIDelegationModal extends Modal {
           } else if (final.cancelled) {
             new Notice(t().aiDelegationAiDelegationStopped(e.taskBasename));
           } else {
-            new Notice(t().aiDelegationAiDelegationFailedCodeSee(final.code));
+            new Notice(t().aiDelegationAiDelegationFailedCodeSee(String(final.code)));
           }
         },
       });

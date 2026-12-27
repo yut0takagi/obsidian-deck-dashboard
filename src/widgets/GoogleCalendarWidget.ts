@@ -91,11 +91,11 @@ export const googleCalendarWidget: WidgetDefinition<Settings> = {
       const groups = groupByDay(events);
       for (const [k, evs] of groups) {
         const day = new Date(k);
-        el.createEl("div", { cls: "nd-cal-day", text: formatDateHeader(day) });
+        el.createDiv({ cls: "nd-cal-day", text: formatDateHeader(day) });
         const ul = el.createEl("ul", { cls: "nd-cal-list" });
         for (const ev of evs) {
           const li = ul.createEl("li", { cls: "nd-cal-event" });
-          const t = li.createEl("span", { cls: "nd-cal-time", text: formatTimeRange(ev) });
+          const t = li.createSpan({ cls: "nd-cal-time", text: formatTimeRange(ev) });
           if (ev.allDay) t.addClass("nd-cal-allday");
           const sum = li.createEl("a", {
             cls: "nd-cal-summary",
@@ -106,7 +106,7 @@ export const googleCalendarWidget: WidgetDefinition<Settings> = {
             sum.setAttr("target", "_blank");
           }
           if (ev.location) {
-            li.createEl("span", { cls: "nd-cal-location", text: ` @ ${ev.location}` });
+            li.createSpan({ cls: "nd-cal-location", text: ` @ ${ev.location}` });
           }
         }
       }

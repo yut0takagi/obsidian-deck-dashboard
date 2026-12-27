@@ -119,7 +119,7 @@ export const calendarWidget: WidgetDefinition<Settings> = {
       const groups = groupByDay(events);
       for (const [k, evs] of groups) {
         const day = new Date(k);
-        const dayHeader = el.createEl("div", {
+        const dayHeader = el.createDiv({
           cls: "nd-cal-day",
           text: formatDateHeader(day),
         });
@@ -127,11 +127,11 @@ export const calendarWidget: WidgetDefinition<Settings> = {
         const ul = el.createEl("ul", { cls: "nd-cal-list" });
         for (const ev of evs) {
           const li = ul.createEl("li", { cls: "nd-cal-event" });
-          const t = li.createEl("span", { cls: "nd-cal-time", text: formatTimeRange(ev) });
+          const t = li.createSpan({ cls: "nd-cal-time", text: formatTimeRange(ev) });
           if (ev.allDay) t.addClass("nd-cal-allday");
-          li.createEl("span", { cls: "nd-cal-summary", text: ev.summary });
+          li.createSpan({ cls: "nd-cal-summary", text: ev.summary });
           if (ev.location) {
-            li.createEl("span", { cls: "nd-cal-location", text: ` @ ${ev.location}` });
+            li.createSpan({ cls: "nd-cal-location", text: ` @ ${ev.location}` });
           }
         }
       }

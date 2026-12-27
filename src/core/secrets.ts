@@ -27,8 +27,6 @@ export function secretBackendOf(app: unknown): SecretBackend | null {
   return s as SecretBackend;
 }
 
-type PluginData = Record<string, unknown>;
-
 /**
  * Credentials live in Obsidian's secret storage when available, so they are
  * not written to data.json in plain text. Values still found in data.json

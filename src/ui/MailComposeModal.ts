@@ -41,7 +41,7 @@ export class MailComposeModal extends Modal {
 
     if (this.opts.infoBanner) {
       const info = contentEl.createDiv({ cls: "nd-mail-compose-info" });
-      info.createEl("div", {
+      info.createDiv({
         cls: "nd-mail-compose-info-label nd-muted",
         text: t().mailComposeAiSummaryAndSourcesNot,
       });

@@ -196,9 +196,9 @@ export class MailView extends ItemView {
   private renderRow(t: GmailThreadSummary): void {
     const row = this.listEl.createDiv({ cls: "nd-mail-row" });
     if (t.unread) row.addClass("nd-mail-unread");
-    row.createEl("div", { cls: "nd-mail-from", text: senderDisplayName(t.from) });
-    row.createEl("div", { cls: "nd-mail-subject", text: t.subject });
-    row.createEl("div", { cls: "nd-mail-snippet nd-muted", text: t.snippet });
+    row.createDiv({ cls: "nd-mail-from", text: senderDisplayName(t.from) });
+    row.createDiv({ cls: "nd-mail-subject", text: t.subject });
+    row.createDiv({ cls: "nd-mail-snippet nd-muted", text: t.snippet });
     row.addEventListener("click", () => void this.showThread(t.id));
   }
 
@@ -228,9 +228,9 @@ export class MailView extends ItemView {
     for (const m of thread.messages) {
       const card = this.detailEl.createDiv({ cls: "nd-mail-msg" });
       const head = card.createDiv({ cls: "nd-mail-msg-head" });
-      head.createEl("div", { cls: "nd-mail-msg-from", text: m.from });
-      head.createEl("div", { cls: "nd-mail-msg-date nd-muted", text: m.date.toLocaleString() });
-      card.createEl("div", { cls: "nd-mail-msg-subject", text: m.subject });
+      head.createDiv({ cls: "nd-mail-msg-from", text: m.from });
+      head.createDiv({ cls: "nd-mail-msg-date nd-muted", text: m.date.toLocaleString() });
+      card.createDiv({ cls: "nd-mail-msg-subject", text: m.subject });
       card.createEl("pre", { cls: "nd-mail-msg-body", text: m.bodyText || m.snippet });
       const actions = card.createDiv({ cls: "nd-mail-msg-actions" });
       const replyBtn = actions.createEl("button", { text: t().mailReply });
@@ -265,7 +265,7 @@ export class MailView extends ItemView {
       });
       if (m.attachments.length > 0) {
         const att = card.createDiv({ cls: "nd-mail-attachments" });
-        att.createEl("span", { cls: "nd-muted", text: t().mailAttachment });
+        att.createSpan({ cls: "nd-muted", text: t().mailAttachment });
         for (const a of m.attachments) {
           const b = att.createEl("button", { text: `${a.filename} (${Math.round(a.size / 1024)}KB)` });
           b.addEventListener("click", () => {
@@ -278,10 +278,9 @@ export class MailView extends ItemView {
                 new Uint8Array(buffer).set(bytes);
                 const blob = new Blob([buffer], { type: a.mimeType });
                 const url = URL.createObjectURL(blob);
-                const link = activeDocument.createElement("a");
+                const link = activeDocument.body.createEl("a");
                 link.href = url;
                 link.download = a.filename;
-                activeDocument.body.appendChild(link);
                 link.click();
                 link.remove();
                 // Defer revoke: link.click() download is async in Electron/Chromium;

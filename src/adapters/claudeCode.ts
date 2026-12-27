@@ -54,7 +54,7 @@ export async function runClaudeP(
       if (code !== 0) {
         reject(
           new Error(
-            t().claudeCodeClaudeExitedCodeStderrStdout(code, stderr.trim() || t().noneLabel, stdout.slice(0, 200))
+            t().claudeCodeClaudeExitedCodeStderrStdout(String(code), stderr.trim() || t().noneLabel, stdout.slice(0, 200))
           )
         );
         return;

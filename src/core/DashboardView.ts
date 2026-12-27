@@ -15,7 +15,9 @@ import type { DeckHost } from "./settings";
 import { t } from "./i18n";
 
 /** The plugin as seen by a dashboard view. */
-export type DashboardHost = Plugin & DeckHost;
+// Obsidian 1.13 added its own Plugin.settings. This plugin supports 1.7.2, so
+// the host type keeps only the settings declared by DeckHost.
+export type DashboardHost = Omit<Plugin, "settings"> & DeckHost;
 
 export class DashboardView extends TextFileView {
   private dashboard: Dashboard = createDefaultDashboard("Untitled");
@@ -231,7 +233,7 @@ export class DashboardView extends TextFileView {
     if (this.editMode) {
       head.createSpan({ cls: "nd-drag-handle", text: "⋮⋮", attr: { title: t().dashboardDragToReorder } });
     }
-    const titleEl = head.createEl("div", {
+    const titleEl = head.createDiv({
       cls: "nd-widget-title",
       text: widget.title ?? widgetRegistry.get(widget.type)?.label ?? widget.type,
     });
