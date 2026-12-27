@@ -1,3 +1,4 @@
+import { Platform } from "obsidian";
 import type { DeckSettings } from "./settings";
 
 // The Claude Code command is taken from one place only: Settings → Deck,
@@ -58,6 +59,7 @@ export function warnOnce(seen: Set<string>, key: string): boolean {
 
 /** Desktop check against the real file system: an executable regular file. */
 export function isExecutableFile(path: string): boolean {
+  if (!Platform.isDesktop) return false;
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports, no-undef -- fs is desktop-only; lazy require keeps it out of the mobile bundle
     const fs = require("fs") as typeof import("fs");

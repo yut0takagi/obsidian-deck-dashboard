@@ -1,10 +1,12 @@
 import { Setting, TFile, moment } from "obsidian";
-import type momentFn from "moment";
 import type { WidgetDefinition } from "./types";
 import { readCoreDailyNotes, resolveDailyNote, type DailyFormat } from "../core/dailyNote";
 import { t } from "../core/i18n";
 import { renderFolderNotice } from "./setupNotice";
 import { safeVaultPath } from "../core/safePath";
+
+/** The part of moment this widget uses. */
+type FormatDate = (date: Date) => { format(pattern: string): string };
 
 interface Settings {
   /** Empty = Settings → Deck, then the core Daily notes plugin. */
@@ -57,8 +59,8 @@ export const todayWidget: WidgetDefinition<Settings> = {
       core: readCoreDailyNotes(ctx.app),
       now,
       // obsidian の型は moment を名前空間型で出していて、TypeScript 7 では呼び出せない型になる。
-      // 実体は関数なので、moment パッケージの型で呼ぶ（型だけの変更で、動きは変わらない）
-      formatMoment: (fmt) => (moment as unknown as typeof momentFn)(now).format(fmt),
+      // 実体は関数なので、使う分だけの型 FormatDate を付けて呼ぶ（型だけの変更で、動きは変わらない）
+      formatMoment: (fmt) => (moment as unknown as FormatDate)(now).format(fmt),
     });
     if (target.kind === "unset") {
       renderFolderNotice(linkRow, ctx, t().dailyFolderName);

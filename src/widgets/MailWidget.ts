@@ -59,8 +59,8 @@ export const mailWidget: WidgetDefinition<Settings> = {
       for (const t of threads) {
         const li = ul.createEl("li", { cls: "nd-mail-widget-item" });
         if (t.unread) li.addClass("nd-mail-unread");
-        li.createEl("span", { cls: "nd-mail-subject", text: t.subject });
-        li.createEl("span", { cls: "nd-mail-from nd-muted", text: ` — ${senderDisplayName(t.from)}` });
+        li.createSpan({ cls: "nd-mail-subject", text: t.subject });
+        li.createSpan({ cls: "nd-mail-from nd-muted", text: ` — ${senderDisplayName(t.from)}` });
         li.addEventListener("click", () => void openMailViewAt(ctx.app, t.id));
       }
     } catch (e) {

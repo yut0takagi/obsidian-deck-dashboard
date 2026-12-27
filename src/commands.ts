@@ -18,7 +18,9 @@ import { SheetsSync } from "./sync/sheetsSync";
 import { AutoSyncWatcher } from "./sync/autoSyncWatcher";
 
 /** The plugin as seen by the commands. */
-export type CommandHost = Plugin & DeckHost;
+// Obsidian 1.13 added its own Plugin.settings. This plugin supports 1.7.2, so
+// the host type keeps only the settings declared by DeckHost.
+export type CommandHost = Omit<Plugin, "settings"> & DeckHost;
 
 export function registerCommands(plugin: CommandHost): void {
   plugin.addCommand({
@@ -212,14 +214,14 @@ export function registerCommands(plugin: CommandHost): void {
         lines.push(t().commandsYourName(cfg.self_owner ?? t().notSetParenthesized));
         if (cfg.personal?.spreadsheetId) {
           lines.push(
-            t().commandsPersonalLastSync(cfg.personal.spreadsheetUrl, cfg.personal.last_sync ?? t().neverSynced)
+            t().commandsPersonalLastSync(cfg.personal.spreadsheetUrl ?? t().syncSettingsUrlUnavailable, cfg.personal.last_sync ?? t().neverSynced)
           );
         } else {
           lines.push(t().commandsPersonalNotConfigured);
         }
         if (cfg.org?.spreadsheetId) {
           lines.push(
-            t().commandsOrganizationLastSync(cfg.org.spreadsheetUrl, cfg.org.last_sync ?? t().neverSynced)
+            t().commandsOrganizationLastSync(cfg.org.spreadsheetUrl ?? t().syncSettingsUrlUnavailable, cfg.org.last_sync ?? t().neverSynced)
           );
         } else {
           lines.push(t().commandsOrganizationNotConfigured);

@@ -26,7 +26,7 @@ export function updatePluginData<T = void>(
   mutate: (data: PluginData) => T | false | Promise<T | false>
 ): Promise<T | undefined> {
   return enqueue(plugin, async () => {
-    const data = (((await plugin.loadData()) as PluginData | null) ?? {}) as PluginData;
+    const data = ((await plugin.loadData()) as PluginData | null) ?? {};
     const result = await mutate(data);
     if (result === false) return undefined;
     await plugin.saveData(data);
@@ -36,5 +36,5 @@ export function updatePluginData<T = void>(
 
 /** Read data.json after any pending writes have finished. */
 export function readPluginData(plugin: DataOwner): Promise<PluginData> {
-  return enqueue(plugin, async () => (((await plugin.loadData()) as PluginData | null) ?? {}) as PluginData);
+  return enqueue(plugin, async () => ((await plugin.loadData()) as PluginData | null) ?? {});
 }

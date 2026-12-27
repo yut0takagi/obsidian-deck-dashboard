@@ -155,7 +155,7 @@ export class SheetsSync {
     const config = await this.getConfig();
     const existing = config[scope];
     if (existing?.spreadsheetId) {
-      new Notice(t().sheetsSyncSheetIsAlreadyConfigured(scope, existing.spreadsheetUrl));
+      new Notice(t().sheetsSyncSheetIsAlreadyConfigured(scope, existing.spreadsheetUrl ?? t().syncSettingsUrlUnavailable));
       return existing;
     }
     const defaultTitle =
@@ -531,7 +531,7 @@ function planSheetTask(
   fm.sync_meta = { last_sync: now, origin: "sheets" };
   const fileTitle = sanitizeFileTitle(title);
   const folder = `${cleanFolder(taskFolder)}/${owner}`;
-  const heading = title.replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+  const heading = title.replace(/\p{Cc}+/gu, " ").trim();
   const body = t().sheetsSyncTaskFromSheetsSeeThe(heading);
   return {
     folder,
