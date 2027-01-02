@@ -40,7 +40,7 @@ To install by hand, copy `main.js`, `manifest.json` and `styles.css` from a [rel
 2. Widgets that need a folder you have not set yet say so and offer an **Open settings** button. Set the folders in **Settings → Deck** and the dashboard redraws.
 3. Turn on **Open the home dashboard on startup** if you want it every time Obsidian starts.
 
-Use ⚙ on a widget to edit it, ✎ for edit mode (drag to reorder, change width and height), and **+ ウィジェット追加** to add widgets.
+Use ⚙ on a widget to edit it, ✎ for edit mode (drag to reorder, change width and height), and **+ Add widget** to add widgets.
 
 ## Settings
 
@@ -100,7 +100,7 @@ Kanban and Gantt let you change the status field, the columns and the other fiel
 - Reset home dashboard to template
 - Add widget to active dashboard
 - Toggle dashboard edit mode
-- メールを開く (Gmail)
+- Open mail (Gmail)
 - Google Calendar: Authenticate / setup credentials, Sign out, List calendars
 - Sheets Sync: Setup personal / org sheet, Sync now, Show status, Toggle auto-sync
 
@@ -116,7 +116,7 @@ Deck does not collect analytics or telemetry. It only connects to a service when
 | Sheets sync | `sheets.googleapis.com/v4` | Creates a spreadsheet and reads/writes the task rows (title, project, owner, due date, status …) |
 | Calendar (iCal) widget | The calendar address you registered (or wrote in the widget) | A GET request for the calendar file. Only `http(s)` is fetched (`webcal://` is read as `https://`), and local or private-network hosts are skipped unless you allow them |
 | AI search / AI mail reply, API backend | `api.anthropic.com` | Your question (or the mail thread) and short excerpts of the notes picked as candidates, with your Anthropic API key |
-| AI search / AI mail reply / AI delegation, Claude Code backend | Runs the `claude` command on your computer (the command set in Settings → Deck; dashboard files cannot change it) | The same prompt is passed to Claude Code, which talks to Anthropic with your own Claude account. "Web で調べる" asks Claude Code to search the web. |
+| AI search / AI mail reply / AI delegation, Claude Code backend | Runs the `claude` command on your computer (the command set in Settings → Deck; dashboard files cannot change it) | The same prompt is passed to Claude Code, which talks to Anthropic with your own Claude account. "Search the web" asks Claude Code to search the web. |
 | AI delegation | Runs `claude` in your vault folder | Claude Code can read and edit files and run commands in the vault, within the permission mode you choose |
 
 Google OAuth uses a client you create yourself in Google Cloud. Requested scopes: `calendar.readonly`, `spreadsheets`, `drive.file`, `gmail.modify`. Google sign-in and Claude Code are available on desktop only.
